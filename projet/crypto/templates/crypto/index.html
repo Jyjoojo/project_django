@@ -1,0 +1,343 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css\style.css' %}">
+    <script src="{% static 'js/transitions.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <title>Bienvenu sur notre boot !</title>
+</head>
+
+<body class="poppins-regular">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm p-3  bg-body-tertiary rounded">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Tradivoire</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-auto fs-5">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Acceuil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="#">A propos</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Dropdown
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </li>
+                    
+                </ul>
+                <div class="d-grid gap-2 d-md-block">
+                    <a href="{% url 'signup' %}" style="text-decoration: none;">
+                        <button type="button" class="btn btn-outline-primary btn-sm" style="border-radius: 25px;">S'inscrire</button>
+                    </a>
+                    <a href="{% url 'login' %}">
+                        <button class="btn btn-primary" type="button" style="border-radius: 25px;">Se connecter</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid" style="background-color: #faf4f4;">
+        <div class="container">
+            <div class="row mb-5 pt-5">
+                <div class="col-12 col-md-6 d-flex flex-column">
+                    <h5 class="text-uppercase mb-3 reveal-1" style="color: rgba(0, 195, 255, 0.959);">User-Friendly & Engaging</h5>
+                    <h2 class="text-uppercase mb-4 pe-5 trans-2">Êtes vous à la recherche d'un système lucratif utilisant la
+                        cryptomonnaie ?​</h2>
+                    <p class="mb-5 pe-5 trans-3">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis excepturi porro aliquid
+                        reprehenderit, necessitatibus officia eveniet non eos nisi nam libero explicabo!
+                        Quod at autem consequatur temporibus saepe quaerat voluptas?
+                    </p>
+                    <div class="trans-3">
+                        <button type="button" class="btn btn-primary text-uppercase w-50 mb-4 w-md-100"
+                            style="border-radius: 4px;">Voir plus</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 ps-5" id="img">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container px-4 text-start mb-5">
+        <div class="row justify-content-center" style="margin-bottom: 100px;">
+            <div class="col-12 col-md-8 d-flex flex-column">
+                <h1 class="text-center mb-3 poppins-bold" style="font-size: 40px;">Bienvenu(e) chez Tradivoire !</h1>
+                <p class="text-center px-4 fw-bold">
+                    Nous sommes ravis de vous accueillir sur Tradivoire, votre assistant de confiance pour maximiser vos opportunités dans le monde des crypto-monnaies. 
+                    Tradivoire est un bot intelligent conçu pour naviguer sur les exchanges de crypto-monnaies et réaliser des transactions stratégiques pour optimiser vos profits.
+                </p>
+            </div>
+        </div>
+        <div class="row gx-5 mb-4 justify-content-center">
+            <div class="col-md-4 d-flex flex-column position-relative me-3 pb-5 mb-3  reveal-1 " style="background-color: #faf4f4;">
+                <div class="d-flex justify-content-start" style="margin-bottom: 100px;">
+                    <div class="px-4 position-absolute"
+                        style="background-color: rgba(14, 161, 93, 0.959);position: absolute;transform: translateY(-25%);">
+                        <h1 style="font-size: 70px;padding: 0;color: white;">1</h1>
+                    </div>
+                </div>
+                <h4 class="fw-bold">A propros</h4>
+                <div class="pe-3 pt-3">
+                    Tradivoire est un outil innovant dédié à maximiser vos gains dans le monde des 
+                    crypto-monnaies. Grâce à son algorithme avancé, il identifie les meilleures opportunités 
+                    d'achat et de vente sur les principales plateformes d'échange. Vous avez la liberté de 
+                    choisir entre recevoir des alertes sur les transactions prometteuses ou laisser 
+                    Tradivoire effectuer automatiquement les opérations selon les critères que vous avez 
+                    définis. Notre objectif est de vous fournir un assistant intelligent qui s'adapte à 
+                    votre stratégie de trading pour vous aider à optimiser vos profits.
+                </div>
+            </div>
+            <div class="col-md-4 d-flex flex-column position-relative pb-5 mb-3 reveal-2" style="background-color: #faf4f4;">
+                <div class="d-flex justify-content-start" style="margin-bottom: 100px;">
+                    <div class="px-4 position-absolute"
+                        style="background-color: rgba(14, 161, 93, 0.959);position: absolute;transform: translateY(-25%);">
+                        <h1 style="font-size: 65px;padding: 0;color: white;">2</h1>
+                    </div>
+                </div>
+                <h4 class="fw-bold">Notre mission</h4>
+                <div class="pe-3 pt-3">
+                    Tradivoire explore les plateformes d'échange, repère les meilleures opportunités d'achat 
+                    et de vente, et effectue des opérations visant à générer du profit. Vous avez le choix de 
+                    recevoir des alertes lorsque des transactions fructueuses sont identifiées ou de 
+                    configurer des critères spécifiques pour que le bot effectue automatiquement les 
+                    opérations en fonction de vos préférences. Notre objectif est de vous offrir la 
+                    flexibilité nécessaire pour maximiser vos gains en fonction de votre stratégie.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="container">
+            <div class="d-flex justify-content-center text-uppercase mb-5 reveal">
+                <h2>Services</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md  d-flex flex-column trans-1">
+                    <div class="d-flex justify-content-center">
+                        <div class="d-flex justify-content-center align-items-center mb-3" style="width: 70px; height: 70px; border: solid 3px rgb(255, 255, 255);
+                        border-radius: 100%;background-color:rgba(14, 161, 93, 0.959) ;">
+                            <i class="bi bi-chat-fill p-2" style="font-size: 30px;color: white;"></i>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center text-uppercase">
+                        <h4>friendly support</h4>
+                    </div>
+                    <div class="text-center mb-3">
+                        <p>
+                            Notre équipe est toujours prête à vous assister, que ce soit pour des questions techniques, des conseils de trading, ou tout autre besoin.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md  d-flex flex-column trans-2">
+                    <div class="d-flex justify-content-center">
+                        <div class="d-flex justify-content-center align-items-center mb-3" style="width: 70px; height: 70px; border: solid 3px rgb(255, 255, 255);
+                        border-radius: 100%;background-color:rgba(26, 138, 167, 0.959) ;">
+                            <i class="bi bi-clipboard-check-fill p-2" style="font-size: 30px;color: white;"></i>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center text-uppercase">
+                        <h4>Custom Criteria</h4>
+                    </div>
+                    <div class="text-center mb-3">
+                        <p>
+                            Nous mettons un point d'honneur à répondre précisément à vos exigences spécifiques
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md  d-flex flex-column trans-3">
+                    <div class="d-flex justify-content-center">
+                        <div class="d-flex justify-content-center align-items-center mb-3" style="width: 70px; height: 70px; border: solid 3px rgb(255, 255, 255);
+                        border-radius: 100%;background-color:rgba(0, 195, 255, 0.959) ;">
+                            <i class="bi bi-shield-shaded p-2" style="font-size: 30px;color: white;"></i>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center text-uppercase">
+                        <h4>top security</h4>
+                    </div>
+                    <div class="text-center mb-3">
+                        <p>
+                            La sécurité de vos données et de vos transactions est notre priorité absolue. Tradivoire utilise des protocoles de sécurité de pointe pour protéger vos informations et vos actifs
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row justify-content-center mb-2" style="margin-top: 100px;">
+            <div class="col d-flex justify-content-center">
+                <h2 class="text-uppercase">Quelques plateformes utilisées </h2>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid" style="background-color: #45d14c94;">
+        <div class="container">
+
+            <div class="row justify-content-center mt-0">
+                <div class="col-3 d-flex justify-content-center align-items-center">
+                    <img class="img-fluid" src="{% static 'css/Binance1.png' %}" alt="binance">
+                </div>
+                <div class="col-3 d-flex justify-content-center align-items-center">
+                    <img class="img-fluid" src="{% static 'css/logo_gateio.png' %}" alt="gateio" class="">
+                </div>
+                <div class="col-3 d-flex justify-content-center align-items-center">
+                    <img class="img-fluid" src="{% static 'css/kucoin_logo.png' %}" alt="kucoin">
+                </div>
+                <div class="col-3 d-flex justify-content-center align-items-center">
+                    <img class="img-fluid" src="{% static 'css/okx-logo-black.png' %}" alt="okx">
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="bg-black text-white mb-0">
+        <div class="container">
+            <div class="d-flex justify-content-center align-items-center p-5">
+                <h2 class="text-uppercase">Contacter nous !</h2>
+            </div>
+            <div class="row justify-content-center mb-5">
+                <div class="col-12 col-lg-2 me-4">
+                    <div class="d-flex flex-column justify-content-center">
+                        <div class="d-flex justify-content-center">
+                            <i class="bi bi-house" id="ent" style="font-size: 20px;"></i>
+                        </div>
+                        <p class="text-center" style="font-size: medium;">Marcory Anoumanbo, Abidjan Côte d'Ivoire</p>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-2 me-4">
+                    <div class="d-flex flex-column justify-content-center">
+                        <div class="d-flex justify-content-center">
+                            <i class="bi bi-telephone-fill" id="ent" style="font-size: 20px;"></i>
+                        </div>
+                        <p class="text-center" style="font-size: medium;">+225 0102370816</p>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-2 me-4">
+                    <div class="d-flex flex-column justify-content-center">
+                        <div class="d-flex justify-content-center">
+                            <i class="bi bi-pencil-square" id="ent" style="font-size: 20px;"></i>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <p class="text-center" style="font-size: medium;">kouehi.ange@stage.artci.ci</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-md-5 d-flex flex-column text-start">
+                        <h4 class="mb-4">Exprimez votre préocupation !</h4>
+                        <p class="text-start mb-4">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint natus eius, dolorem magnam
+                            nemo eveniet amet praesentium sed similique aspernatur laboriosam repellat consequatur in
+                            cupiditate eligendi et dolorum voluptate cum!
+                        </p>
+                        <p class="text-start">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint natus eius, dolorem magnam
+                            nemo eveniet amet praesentium sed similique aspernatur
+                        </p>
+                        <div class="d-flex flex-row mt-5 mb-5">
+                            <div class="circle bg-black d-flex justify-content-center align-items-center me-2"
+                                style="border: solid 3px white;">
+                                <a href=""><i class="bi bi-twitter-x" style="color: white;"></i></a>
+                            </div>
+                            <div class="circle bg-black d-flex justify-content-center align-items-center me-2"
+                                style="border: solid 3px white;">
+                                <a href=""><i class="bi bi-facebook" style="color: white;"></i></a>
+                            </div>
+                            <div class="circle bg-black d-flex justify-content-center align-items-center me-2"
+                                style="border: solid 3px white;">
+                                <a href=""><i class="bi bi-instagram" style="color: white;"></i></a>
+                            </div>
+                            <div class="circle bg-black d-flex justify-content-center align-items-center me-2"
+                                style="border: solid 3px white;">
+                                <a href=""><i class="bi bi-google" style="color: white;"></i></a>
+                            </div>
+                            <div class="circle bg-black d-flex justify-content-center align-items-center me-2"
+                                style="border: solid 3px white;">
+                                <a href=""><i class="bi bi-youtube" style="color: white;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <form action="">
+                            <div class="mb-4">
+                                <input type="text" class="form-control" name="nom" id="exampleFormControlInput1"
+                                    placeholder="Votre Nom*" style="border-radius: 3px;">
+                            </div>
+                            <div class="mb-4">
+                                <input type="email" class="form-control" name="email" id="exampleFormControlInput2"
+                                    placeholder="Votre Email*" style="border-radius: 3px;">
+                            </div>
+                            <div class="mb-4">
+                                <textarea class="form-control" name="message" id="exampleFormControlTextarea1" rows="10"
+                                    placeholder="Votre Message*" style="border-radius: 3px;"></textarea>
+                            </div>
+                            <div class="d-flex justify-content-start mb-4">
+                                <button type="submit" class="btn text-white text-uppercase"
+                                    style="border-radius: 3px;background-color: rgba(0, 195, 255, 0.959);width: 35%;">Envoyer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="container text-center" style="margin-top: 100px;">
+                <div class="row justify-content-center">
+                    <hr style="width: 90%;">
+                </div>
+                <div class="row justify-content-center align-items-center">
+                    <p style="font-size: 14px;">Copyright &copy; 2024 Designed by <span
+                            style="color: rgb(35, 104, 56);">Joel_K.</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const ratio = .2
+        const options = {
+            root: null,
+            rootMargin: "0px",
+            threshold: ratio,
+        }
+        const handleIntersect = function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.intersectionRatio > ratio) {
+                    entry.target.classList.add('reveal-visible')
+                    observer.unobserve(entry.target)
+                }
+            });
+        }
+
+        const observer = new IntersectionObserver(handleIntersect, options)
+        document.querySelectorAll('[class*="reveal"]').forEach(function (r) {
+            observer.observe(r)  
+        })
+        document.querySelectorAll('[class*="trans"]').forEach(function (r) {
+            observer.observe(r)  
+        })
+    </script>
+</body>
+</html>

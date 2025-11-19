@@ -1,0 +1,135 @@
+{% extends 'crypto/appli.html' %}
+
+{% load static %}
+
+{% block link %}
+<link rel="stylesheet" href="{% static 'css/profil.css' %}">
+{% endblock %}
+
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="main-body">
+
+        <!-- /Breadcrumb -->
+
+        <div class="row gutters-sm">
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex flex-column align-items-center text-center">
+                            <img src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="Admin"
+                                class="rounded-circle" width="150">
+                            <div class="mt-3">
+                                <h4>{{ compte.proprietaire.username }}</h4>
+                                <p class="text-muted mb-3">+225 0102370816</p>
+                                
+                                <button class="btn btn-primary">Follow</button>
+                                <button class="btn btn-outline-primary">Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-3">
+                    <ul class="list-group list-group-flush">
+                        {% for plateforme in plateformes %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                                <div class="d-flex justify-content-start">
+                                    <img src="{% static plateforme.logo %}" alt="{{ plateforme.nom }} logo" height="25">
+                                    <div class="d-flex justify-content-center align-items-center ms-2">
+                                        <h6 class="mb-0">{{ plateforme.nom }}</h6>
+                                    </div>
+                                </div> 
+                                <span class="text-muted">
+                                    {% if plateforme.actif %}
+                                        Actif
+                                    {% else %}
+                                        Non actif
+                                    {% endif %}
+                                </span>
+                            </li>
+                        {% endfor %}
+
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <h6 class="mb-0">First name</h6>
+                            </div>
+                            <div class="col-sm-9 text-muted">
+                                {{ compte.proprietaire.first_name }}
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <h6 class="mb-0">Last name</h6>
+                            </div>
+                            <div class="col-sm-9 text-muted">
+                                {{ compte.proprietaire.last_name }}
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <h6 class="mb-0">Username</h6>
+                            </div>
+                            <div class="col-sm-9 text-muted">
+                                {{ compte.proprietaire.username }}
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <h6 class="mb-0">Email</h6>
+                            </div>
+                            <div class="col-sm-9 text-muted">
+                                {{ compte.proprietaire.email }}
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <h6 class="mb-0">Date d'inscription</h6>
+                            </div>
+                            <div class="col-sm-9 text-muted">
+                                {{ compte.proprietaire.date_joined }}
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <a class="btn btn-info " target="__blank"
+                                    href="{% url 'profil_edit' pk=compte.proprietaire.pk %}">Edit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row gutters-sm">
+                    <div class="row">
+						<div class="col-sm-12">
+							<div class="card">
+								<div class="card-body">
+									<h5 class="d-flex align-items-center mb-3">Project Status</h5>
+                                    {% for plateforme in plateformes %}
+									    <p>{{ plateforme.nom }}</p>
+                                        <div class="progress mb-3" style="height: 5px">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    {% endfor %}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

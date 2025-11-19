@@ -1,0 +1,80 @@
+{% extends 'crypto/appli.html' %}
+
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/profil_compte.css' %}">
+{% endblock %}
+
+{% block title %}Mon Compte{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row gutters">
+            <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-12">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="account-settings">
+                            <div class="user-profile">
+                                <div class="user-avatar">
+                                    <img src="https://bootdey.com/img/Content/avatar/avatar7.png" alt="Maxwell Admin">
+                                </div>
+                                <h5 class="user-name">{{ request.user.username }}</h5>
+                                <h6 class="user-email">{{ request.user.email }}</h6>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
+                <div class="card h-100">
+                    <div class="card-body">
+                        {% for plateforme in plateformes %}
+                            <div class="row gutters mb-4">
+                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                                    <h6 class="mb-3 text-primary">Plateforme Details <a href="{% url 'plateforme_edit' pk=plateforme.pk %}"><i class="bi bi-pencil-square"></i></a></h6>
+                                </div>
+                                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 mb-3">
+                                    <div class="form-group">
+                                        <label for="fullName">Nom</label>
+                                        <div class="case">{{ plateforme.nom }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                                    <div class="form-group">
+                                        <label for="eMail">Clé API</label>
+                                        <div class="case">{{ plateforme.apiKey }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                                    <div class="form-group">
+                                        <label for="phone">Secret</label>
+                                        <div class="case">{{ plateforme.secret }}</div>
+                                    </div>
+                                </div>
+                                {% if plateforme.password %}
+                                    <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="form-group">
+                                            <label for="website">Password</label>
+                                            <div class="case">{{ plateforme.password }}</div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                        <div class="row gutters">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                                <div class="text-right d-flex justify-content-end">
+                                    <a href="{% url 'compte_add' %}"><button type="button" id="submit" style="width: 100px;" name="submit" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-plus-lg"></i>Ajouter
+                                    </button></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

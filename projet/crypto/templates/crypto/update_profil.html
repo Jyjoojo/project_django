@@ -1,0 +1,137 @@
+{% extends 'crypto/appli.html' %}
+
+{% load static %}
+
+{% block link %}
+    <link rel="stylesheet" href="{% static 'css/update_profil.css' %}">
+{% endblock %}
+
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Page title -->
+                <div class="my-5">
+                    <h3>My Profile</h3>
+                    <hr>
+                </div>
+                <!-- Form START -->
+                <div class="file-upload">
+                    <div class="row mb-5 gx-5">
+                        <!-- Contact detail -->
+                        <div class="col-xxl-8 mb-5 mb-xxl-0">
+                            <form action="" method="post">
+                                {% csrf_token %}
+                                <div class="bg-secondary-soft px-4 py-5 rounded">
+                                    <div class="row g-3">
+                                        <h4 class="mb-4 mt-0">Contact detail</h4>
+                                        <!-- First Name -->
+                                        <div class="col-md-6">
+                                            <label class="form-label">First Name *</label>
+                                            {{ form.first_name }}
+                                        </div>
+                                        <!-- Last name -->
+                                        <div class="col-md-6">
+                                            <label class="form-label">Last Name *</label>
+                                            {{ form.last_name }}
+                                        </div>
+                                        <!-- Phone number -->
+                                        <div class="col-md-6">
+                                            <label class="form-label">Username *</label>
+                                            {{ form.username }}
+                                        </div>
+                                        <!-- Mobile number -->
+                                        <div class="col-md-6">
+                                            <label class="form-label">Mobile number *</label>
+                                            <input type="text" class="form-control" placeholder="" aria-label="Phone number" value="">
+                                        </div>
+                                        <!-- Email -->
+                                        <div class="col-md-6">
+                                            <label for="inputEmail4" class="form-label">Email *</label>
+                                            {{ form.email }}
+                                        </div>
+                                        <!-- Skype -->
+                                        <div class="col-md-6">
+                                            <label class="form-label">Date d'adhesion *</label>
+                                            {{ form.date_joined }}
+                                        </div>
+                                        <div class="col-md-6 ms-auto d-flex justify-content-end">
+                                            <button type="submit" class="btn btn-primary">Update profile</button>
+                                        </div>
+                                    </div> <!-- Row END -->
+                                </div>
+                            </form>
+                        </div>
+                        <!-- Upload profile -->
+                        <div class="col-xxl-4">
+                            <div class="bg-secondary-soft px-4 py-5 rounded">
+                                <div class="row g-3">
+                                    <h4 class="mb-4 mt-0">Upload your profile photo</h4>
+                                    <div class="text-center">
+                                        <!-- Image upload -->
+                                        <div class="square position-relative display-2 mb-3">
+                                            <i
+                                                class="fas fa-fw fa-user position-absolute top-50 start-50 translate-middle text-secondary"></i>
+                                        </div>
+                                        <!-- Button -->
+                                        <input type="file" id="customFile" name="file" hidden="">
+                                        <label class="btn btn-success-soft btn-block" for="customFile">Upload</label>
+                                        <button type="button" class="btn btn-danger-soft">Remove</button>
+                                        <!-- Content -->
+                                        <p class="text-muted mt-3 mb-0"><span class="me-1">Note:</span>Minimum size 300px x
+                                            300px</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> <!-- Row END -->
+
+                    <!-- Social media detail -->
+                    <div class="row mb-5 gx-5">
+
+                        <!-- change password -->
+                        <div class="col-xxl-6">
+                            <form action="{% url 'password_change' %}" method="post">
+                                {% csrf_token %}
+                                <div class="bg-secondary-soft px-4 py-5 rounded">
+                                    <div class="row g-3">
+                                        <h4 class="my-4">Change Password</h4>
+                                        {% if form.errors %}
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                {% for field, errors in form.errors.items %}
+                                                    <i class="bi bi-exclamation-triangle-fill"></i> {{ field }} : {{ errors|striptags }}
+                                                    <br>
+                                                {% endfor %}
+                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                            </div>
+                                        {% endif %}
+                                        <!-- Old password -->
+                                        <div class="col-md-6">
+                                            <label for="exampleInputPassword1" class="form-label">Old password *</label>
+                                            <input type="password" class="form-control" name="old_password" id="exampleInputPassword1" required>
+                                        </div>
+                                        <!-- New password -->
+                                        <div class="col-md-6">
+                                            <label for="exampleInputPassword2" class="form-label">New password *</label>
+                                            <input type="password" class="form-control" name="new_password1" id="exampleInputPassword2" required>
+                                        </div>
+                                        <!-- Confirm password -->
+                                        <div class="col-md-12">
+                                            <label for="exampleInputPassword3" class="form-label">Confirm Password *</label>
+                                            <input type="password" class="form-control" name="new_password2" id="exampleInputPassword3" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <button type="submit" class="btn btn-primary">Update mot de passe</button>    
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div> <!-- Row END -->
+                </div> <!-- Form END -->
+            </div>
+        </div>
+    </div>
+{% endblock %}

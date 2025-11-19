@@ -1,0 +1,28 @@
+{% extends 'crypto/appli.html' %}
+
+{% load static %}
+
+{% block link %}
+<link rel="stylesheet" href="{% static 'css/profil.css' %}">
+{% endblock %}
+
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-sm-10 px-5 pt-5" style="background-color: white">
+            <h1>Prix de {{ symbol }}</h1>
+            <ul>
+                {% for plateforme, prix in dict_prix.items %}
+                    <li>{{ plateforme }}: {{ prix }} USD</li>
+                {% endfor %}
+            </ul>
+            <p>Achat : {{ valeur_min }} USD (sur {{ cle_min }})</p>
+            <p>Vente : {{ valeur_max }} USD (sur {{ cle_max }})</p>
+            <p>Gain : {{ difference }}USD soit un pourcentage de {{ percent }}%</p>
+            <div class="alert alert-dark" role="alert">
+                <p>Vous gagnez {{ difference }} USD si vous achetez {{ symbol }} sur {{ cle_min }} et vendez sur {{ cle_max }}.</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

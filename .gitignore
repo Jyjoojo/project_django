@@ -1,0 +1,20 @@
+# Dossiers créés par l'environnement virtuel
+.env/
+venv/
+env/
+
+# Fichiers sensibles
+.env
+*.sqlite3
+
+# Fichiers Python
+__pycache__/
+*.pyc
+*.pyd
+
+# Fichiers de médias et de statiques locaux
+/media
+/static
+
+# Fichiers de log
+*.log
